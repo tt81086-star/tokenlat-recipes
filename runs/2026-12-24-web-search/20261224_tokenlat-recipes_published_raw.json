@@ -1,0 +1,58 @@
+{
+  "created_at": 1798098891,
+  "id": "resp_03AaKnC7LJrBWYXAAAAAB_OWIVAQECJVqNbCW8ZACMayvxbjEWpck",
+  "max_output_tokens": 2000,
+  "model": "deepseek-v4-1-flash-economy-261214",
+  "object": "response",
+  "service_tier": "auto",
+  "status": "completed",
+  "tools": [
+    {
+      "type": "web_search"
+    }
+  ],
+  "usage": {
+    "input_tokens": 572,
+    "output_tokens": 1645,
+    "total_tokens": 2217,
+    "input_tokens_details": {
+      "cached_tokens": 512
+    },
+    "output_tokens_details": {
+      "reasoning_tokens": 496
+    }
+  },
+  "caching": {
+    "type": "disabled"
+  },
+  "store": true,
+  "expire_at": 1798358091,
+  "output": [
+    {
+      "id": "rs_03AaKnC7R9rBWYXAAAAAB_OWIVAQFckP1fVmYdjQCMayvxbjEWpck",
+      "type": "reasoning",
+      "summary": [],
+      "status": "completed",
+      "encrypted_content": "406de795-d8db-46fc-bfa8-0abc5d90da94-0",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "The user asks a general technical knowledge question. I know this well. Do I need to search? It's a conceptual question, not requiring current info. But maybe I could include current landscape. I can answer from knowledge. The instructions say search tools exist but not mandatory. I'll answer directly with a well-structured explanation.\n\nLet me write a thorough answer: definition, why needed, typical capabilities (unified API/compatibility, auth & key management, routing/load balancing/fallback, rate limiting & quotas, caching, observability, cost tracking, guardrails/safety, prompt management, streaming support, multi-provider abstraction, semantic caching, retries, logging/audit, PII redaction, content moderation, evals, A/B testing, model fallback, token counting, self-hosting vs SaaS examples).\n\nExamples: LiteLLM, Portkey, Kong AI Gateway, Cloudflare AI Gateway, OpenRouter, Helicone, Kong, Apigee, AWS Bedrock (not gateway exactly), Azure AI Gateway, Envoy AI Gateway, Higress, Bifrost, etc.\n\nKeep it organized and not overly long. Maybe a concise intro then a table-ish list.\n\nI'll answer without searching since it's stable conceptual knowledge. Though maybe a quick search could add credibility — but the guidance says don't repeatedly search. Answering directly is fine and appropriate.\n\nI'll structure:\n1. What it is (one paragraph + key idea: OpenAI-compatible /v1/chat/completions single endpoint).\n2. Core capabilities grouped: \n - Unified interface & protocol translation\n - Credential/virtual key management & access control\n - Routing, load balancing, failover, retries\n - Rate limiting, quotas, budgeting\n - Observability (logs, traces, latency, token usage)\n - Cost management & attribution\n - Caching (exact + semantic)\n - Guardrails/safety (prompt injection, PII redaction, content moderation)\n - Prompt management/versioning, templates, A/B testing\n - Streaming, tool calling, multimodal pass-through\n - Governance/compliance/audit\n3. Architecture (data plane gateway sits between apps and providers)\n4. Benefits & tradeoffs (latency, single point of failure, lock-in, etc.)\n5. Examples of products.\n6. When to use / when not.\n\nLength: moderate — a good detailed answer with headers. Avoid excessive verbosity."
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "## What it is\n\nAn **AI API gateway** is a proxy layer that sits between your applications and one or more model providers (OpenAI, Anthropic, Google, AWS Bedrock, Azure OpenAI, self-hosted vLLM/Ollama, etc.). Instead of every service calling provider SDKs directly with its own keys and retry logic, all AI traffic flows through a single control point that exposes a unified interface — most commonly an **OpenAI-compatible** `/v1/chat/completions` (and increasingly `/v1/responses`, embeddings, image, and audio) endpoint.\n\nThe idea is borrowed from traditional API gateways (Kong, Apigee, Envoy), but specialized for the quirks of LLM traffic: token-based metering, streaming responses, long-lived connections, nondeterministic outputs, and per-token costs.\n\n```\nApps  ──►  AI Gateway  ──►  OpenAI / Anthropic / Bedrock / Azure / vLLM / …\n             │\n             ├─ auth & virtual keys\n             ├─ routing, fallback, retries\n             ├─ rate limits & budgets\n             ├─ cache\n             ├─ guardrails & PII redaction\n             └─ logs, traces, metrics, cost\n```\n\n## Typical capabilities\n\n**1. Unified API & protocol translation**\n- One schema across providers; translate request/response formats, including streaming (SSE) and tool/function calling.\n- Normalize provider-specific concepts (system prompts, reasoning params, multimodal parts, structured output).\n- Some translate between protocols (OpenAI ↔ Anthropic ↔ Gemini formats).\n\n**2. Key & access management**\n- Virtual keys per team, app, environment, or customer, mapped to real upstream credentials.\n- Central secret storage so provider keys never ship to clients.\n- RBAC, SSO, scoped permissions (which models, which endpoints), key rotation, revocation.\n\n**3. Routing, load balancing & resilience**\n- Route by model name, latency, cost, region, or custom policy.\n- Weighted load balancing across deployments/regions; automatic failover on 429/5xx/timeouts.\n- Exponential backoff retries, circuit breakers, request hedging, fallback chains (e.g., GPT → Claude → self-hosted).\n- Canary/shadow traffic and A/B tests between models.\n\n**4. Rate limiting, quotas & budgets**\n- RPM/TPM limits per key, per user, per tenant; concurrency caps.\n- Token-based accounting (input/output tokens), daily/monthly spend budgets, hard stops.\n- Hierarchical quotas for multi-tenant SaaS use cases.\n\n**5. Observability**\n- Full request/response logging (with redaction), latency and TTFT metrics, token counts, error rates.\n- Distributed tracing (OpenTelemetry), prompt/response capture for debugging, session grouping.\n- Dashboards and alerts; export to Datadog/Grafana/CloudWatch.\n\n**6. Cost management & attribution**\n- Per-request and per-feature cost calculation using live price tables.\n- Cost attribution to team/customer/endpoint; chargeback and margin reporting.\n- Spend forecasting and anomaly detection.\n\n**7. Caching**\n- Exact-match response cache keyed on the full request.\n- **Semantic cache** (embedding similarity) for near-duplicate prompts — big cost/latency win for support bots and RAG.\n- Prompt-prefix/KV caching to reduce TTFT.\n\n**8. Guardrails & safety**\n- Prompt-injection and jailbreak detection, content moderation (input and output).\n- **PII detection and redaction**, secret scanning, allow/deny topic policies.\n- Output schema validation (JSON schema / structured outputs), retry-on-invalid.\n- Some gateways integrate vendor guardrails (Llama Guard, NeMo, Azure Content Safety).\n\n**9. Prompt & orchestration features**\n- Central prompt template registry with versioning and rollback.\n- Variable substitution, model-param presets, per-tenant configuration.\n- Sometimes light orchestration: RAG retrieval hooks, tool definition management, multi-step chains.\n\n**10. Governance & compliance**\n- Audit trails of who called what, when, with which model version.\n- Data-residency routing (EU traffic → EU deployments), retention policies, zero-data-retention mode.\n- Model allowlists, deprecation management, policy-as-code.\n\n## Typical products\n\nSaaS/managed: **OpenRouter, Portkey, Helicone, Cloudflare AI Gateway, LiteLLM Cloud, Braintrust, Kong AI Gateway, Databricks AI Gateway**.\nOpen source/self-hosted: **LiteLLM Proxy, Higress, Envoy AI Gateway, Kong AI Gateway, APISIX AI plugins, Bifrost**.\n\n## Tradeoffs to be aware of\n\n- Adds latency (usually single-digit ms, but streaming requires careful buffering).\n- A new single point of failure and a critical piece of infrastructure to operate.\n- Logging prompts/responses can create a data-privacy surface — need redaction and retention controls.\n- Feature lag: new provider capabilities (new modalities, new params) may not pass through immediately.\n- Cost: managed gateways charge a per-token or per-request markup.\n\n**Good fit** when you use 2+ providers, have multiple teams or tenants, need cost/rate control, or need centralized safety and audit. **Overkill** for a single app calling one provider, where a thin SDK wrapper plus provider-side limits is simpler."
+        }
+      ],
+      "status": "completed",
+      "id": "msg_03AaKnC8IlrBWYXAAAAAB_OWIVAQHgmhCKj6xTiQCMayvxbjEWpck"
+    }
+  ],
+  "incomplete_details": null
+}

@@ -1,0 +1,126 @@
+{
+  "created_at": 1798098912,
+  "id": "resp_03AaKnDALUrBXnLwAAAAB_OWIVAQKk6VzA7V4XgACMayvxbjEWpck",
+  "max_output_tokens": 2000,
+  "model": "deepseek-v4-1-flash-economy-261214",
+  "object": "response",
+  "service_tier": "auto",
+  "status": "completed",
+  "tools": [
+    {
+      "type": "web_search"
+    }
+  ],
+  "usage": {
+    "input_tokens": 5981,
+    "output_tokens": 1151,
+    "total_tokens": 7132,
+    "input_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "output_tokens_details": {
+      "reasoning_tokens": 408
+    },
+    "tool_usage": {
+      "web_search": 3
+    },
+    "tool_usage_details": {
+      "web_search": {
+        "search_engine": 3
+      }
+    }
+  },
+  "caching": {
+    "type": "disabled"
+  },
+  "store": true,
+  "expire_at": 1798358111,
+  "output": [
+    {
+      "id": "rs_03AaKnDARarBXnLwAAAAB_OWIVAQJxdJEBBt-EoACMayvxbjEWpck",
+      "type": "reasoning",
+      "summary": [],
+      "status": "completed",
+      "encrypted_content": "c45ae859-7143-4753-a9b7-bf16e6e7c396-0",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "The user asks about Node.js LTS version as of December 2026. My knowledge cutoff is earlier, so I need to search. Let me search for Node.js release schedule and latest LTS.\n\nNode.js even-numbered versions are LTS. Node 24 released April 2025, LTS Oct 2025. Node 26 released April 2026, LTS ~Oct 2026. So as of Dec 2026, latest LTS would likely be Node 26.x. Node 24 LTS is also maintained. Let me search to confirm features.\n\nLet me do searches."
+        }
+      ]
+    },
+    {
+      "type": "web_search_call",
+      "action": {
+        "query": "Node.js 26 LTS release date features;Node.js latest LTS version December 2026;Node.js release schedule 2026 LTS",
+        "type": "search"
+      },
+      "status": "completed",
+      "id": "ws_03AaKnDAbarBXnLwAAAAB_OWIVAQKU1sDW3m-f8ACMayvxbjEWpck"
+    },
+    {
+      "id": "rs_03AaKnDA5zrBXnLwAAAAB_OWIVAQJI-JAHOAQTYwCMayvxbjEWpck",
+      "type": "reasoning",
+      "summary": [],
+      "status": "completed",
+      "encrypted_content": "c45ae859-7143-4753-a9b7-bf16e6e7c396-2",
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "I have good info. Latest LTS: Node.js 26.15.1 'Lithium' LTS released Dec 17, 2026. Node 26 became LTS in October 2026.\n\nMain features of Node.js 26: Temporal API enabled by default, V8 14.6, Undici 8.0, deprecations/removals.\n\nLet me maybe also mention Node 24 Krypton LTS (maintenance) still supported. That's enough. I could search a bit more for details of Node 26 LTS features beyond 26.0.0 — maybe enough. I'll answer.\n\nLet me note V8 14.6 features: Map/WeakMap getOrInsert / getOrInsertComputed (upsert proposal), Iterator.concat (iterator sequencing). Removals: http.Server.prototype.writeHeader removed (use writeHead), legacy _stream_* modules removed, --experimental-transform-types removed, module.register() runtime-deprecated, crypto DEP0182 EOL. Build: GCC 13.2 requirement, Python 3.9 dropped.\n\nAlso codename 'Lithium', support until ~April 2029 (30 months → roughly Oct 2026 + 30 months = April 2029).\n\nAlso note starting with Node 27, annual release cycle.\n\nI'll present the answer concisely."
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "## Latest Stable LTS: Node.js 26.x \"Lithium\"\n\nAs of December 2026, the newest LTS line is **Node.js 26 (\"Lithium\")**, which entered Active LTS in October 2026 and is currently at **v26.15.1**, published **December 17, 2026**. (Node 24 \"Krypton\" and Node 22 \"Jod\" remain in Maintenance LTS; Node 27 is in Alpha under the new annual cycle.)\n\n### Main features introduced in Node.js 26\n\n**Headline features (from the 26.0.0 release, May 2026):**\n- **Temporal API enabled by default** — the modern date/time API as a full replacement for the legacy `Date` object (no flag needed anymore).\n- **V8 upgraded to 14.6** (Chromium 146), bringing:\n  - Upsert proposal: `Map.prototype.getOrInsert()`, `getOrInsertComputed()` and the `WeakMap` equivalents\n  - Iterator sequencing proposal: `Iterator.concat()`\n- **Undici 8.0** — the bundled HTTP client gets a major version bump.\n\n**Notable deprecations and removals:**\n- `http.Server.prototype.writeHeader()` fully removed → use `writeHead()`\n- Legacy `_stream_wrap`, `_stream_readable`, `_stream_writable`, `_stream_duplex`, `_stream_transform`, `_stream_passthrough` modules removed\n- `--experimental-transform-types` flag removed (type-stripping now unflagged)\n- `module.register()` runtime-deprecated\n- `crypto` DEP0182 moved to End-of-Life; DEP0203/DEP0204 runtime-deprecated\n- `assert` now allows printf-style messages as assertion errors\n\n**Build/toolchain changes:**\n- GCC requirement bumped to 13.2\n- Python 3.9 support dropped\n- Power 9 targeting for AIX/IBM i; Maglev enabled for Linux on s390x\n\n**Recent LTS patch activity (Dec 2026):** 26.15.0 (Dec 9) was a security release fixing a batch of High/Medium CVEs across `http2`, `tls`, `crypto`, `fs`, and `net` (e.g., CVE‑2026‑143941, ‑143942, ‑143943, ‑143948), plus dependency refreshes (undici 8.14.1, OpenSSL 3.5.10, llhttp 9.5.0, zstd 1.6.0).\n\n### One thing to be aware of\nStarting with **Node.js 27**, the release cadence changes to **annual**: every major version becomes LTS after its Current phase (with a new Alpha phase), rather than only even-numbered versions. Node 26 is the last under the old even/odd scheme, and its LTS support runs roughly 30 months (into ~2029).",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "title": "Node.js — Node.js 26.0.0 (Current)",
+              "url": "https://nodejs.org/en/blog/release/v26.0.0?ref=dailydev",
+              "logo_url": "https://p3-volcsearch-sign.byteimg.com/isp-i18n-media/image/d65ece80bbf5e3cdc959824ba736b293~tplv-obj.jpeg?lk3s=7acb411c&scene=volc_search&x-expires=1861170913&x-signature=GYaa5H38KnfnBlcCG%2FtsehWT3Dk%3D",
+              "site_name": "Node.js",
+              "publish_time": "2026年05月05日 00:00:00(CST) 星期二",
+              "summary": "Node.js 26.0.0 (Current)\nRafael Gonzaga\nNode.js 26.0.0 (Current)\n2026-05-05, Version 26.0.0 (Current), @RafaelGSS\nWe're excited to announce the release of Node.js 26! Highlights include the Temporal API enabled by default, updates to the V8 JavaScript engine to 14.6, Undici to 8.0, and several important deprecations and removals as we continue to modernize the platform.\nAs a reminder, Node.js 26 will enter long-term support (LTS) in October, but until then, it will be the \"Current\" release for the next six months. We encourage you to explore the new features and benefits offered by this latest release and evaluate their potential impact on your applications.\nNotable Changes\nTemporal API\nThe Temporal API is now en\nabled by default in Node.js 26. Temporal is a modern date/time API for JavaScript that provides a more robust and feature-rich alternative to the legacy Date object.\nContributed by Richard Lau in #61806.\nV8 14.6\nThe V8 engine is updated to version 14.6.202.33, which is part of Chromium 146.\nThis version also includes:\nUpsert (https://github.com/tc39/proposal-upsert): [Weak]Map.prototype.getOrInsert(), [Weak]Map.prototype.getOrInsertComputed()\nIterator sequencing (https://github.com/tc39/proposal-iterator-sequencing): Iterator.concat()\nContributed by Michaël Zasso in #61898.\nUndici 8\nUndici has been updated to version 8.0.2, bringing new features and improvements to Node.js's HTTP client implementation.\nDeprecati\nons and Removals\n[dff46c07c3] - (SEMVER-MAJOR) crypto : move DEP0182 to End-of-Life (Tobias Nießen) #61084\n[93c25815ee] - (SEMVER-MAJOR) http : move writeHeader to end-of-life (Sebastian Beltran) #60635\nhttp.Server.prototype.writeHeader() is now fully removed. Use http.Server.prototype.writeHead() instead.\n[c755b0113c] - (SEMVER-MAJOR) stream : move _stream_* to end-of-life (Sebastian Beltran) #60657\nThe legacy _stream_wrap, _stream_readable, _stream_writable, _stream_duplex, _stream_transform, and _stream_passthrough modules are now fully removed.\n[adac077484] - (SEMVER-MAJOR) crypto : runtime-deprecate DEP0203 and DEP0204 (Filip Skokan) #62453\n[ac6375417a] - (SEMVER-MAJOR) stream : promote DEP0201 to runtime d\neprecation (René) #62173\n[98907f560f] - (SEMVER-MAJOR) module : runtime-deprecate module.register() (Geoffrey Booth) #62401\n[89f4b6cddb] - (SEMVER-MAJOR) module : remove --experimental-transform-types (Marco Ippolito) #61803\nSemver-Major Commits\n[d3f79aa65d] - (SEMVER-MAJOR) assert : allow printf-style messages as assertion error (Ruben Bridgewater) #58849\n[f6ce381fec] - (SEMVER-MAJOR) build : bump GCC requirement to 13.2 (Michaël Zasso) #62555\n[bff81fca46] - (SEMVER-MAJOR) build : enable Temporal by default (Richard Lau) #61806\n[6ddb1643e1] - (SEMVER-MAJOR) build : enable V8_VERIFY_WRITE_BARRIERS in debug build (Joyee Cheung) #61898\n[a8ab08b373] - (SEMVER-MAJOR) build : reset embedder string to \"-node.0\" (Mich\naël Zasso) #61898\n[0998c37eb6] - (SEMVER-MAJOR) build : target Power 9 for AIX/IBM i (Richard Lau) #62296\n[d73c49e849] - (SEMVER-MAJOR) build : drop support for Python 3.9 (Mike McCready) #61177\n[3c92ee1008] - (SEMVER-MAJOR) build : enable maglev for Linux on s390x (Richard Lau) #60863\n[908c468828] - (SEMVER-MAJOR) build : reset embedder string to \"-node.0\" (Michaël Zasso) #60488\n[6380fbb5ee] - (SEMVER-MAJOR) build : reset embedder string to \"-node.0\" (Michaël Zasso) #60111\n[089d6c77e7] - (SEMVER-MAJOR) (CVE-2026-21717) build,test : test array index hash collision (Joyee Cheung) #61898\n[f9bd0165c4] - (SEMVER-MAJOR) build,win : fix Temporal build (StefanStojanovic) #61806\n[6cc4cf8fe8] - (SEMVER-MAJOR) crypto : "
+            },
+            {
+              "type": "url_citation",
+              "title": "Node.js — Node.js 26.15.1 (LTS)",
+              "url": "https://nodejs.org/en/blog/release/v26.15.1",
+              "logo_url": "https://p26-volcsearch-sign.byteimg.com/isp-i18n-media/image/d65ece80bbf5e3cdc959824ba736b293~tplv-obj.jpeg?lk3s=7acb411c&scene=volc_search&x-expires=1861122650&x-signature=bXu8VRDswCHGwLfAmN8ydJBgpxI%3D",
+              "site_name": "Node.js",
+              "publish_time": "2026年12月17日 00:00:00(CST) 星期四",
+              "summary": "Node.js 26.15.1 (LTS)\nRafael Gonzaga\nNode.js 26.15.1 (LTS)\n2026-12-17, Version 26.15.1 'Lithium' (LTS), @RafaelGSS\nCommits\n[e849f9ed85] - benchmark : throw on invalid type in fs and webstorage (Minho Yoo) #66647\n[89056a33fd] - buffer : use typed arrays for 64-bit BigInt accessors (Gürgün Dayıoğlu) #67549\n[dc62ea4d7c] - buffer : share search range logic between indexOf implementations (James M Snell) #67495\n[1ad6ffb6da] - buffer : stop clamping indexOf byteOffset to int32 (Ved Chaudhari) #67009\n[362265582c] - build : keep PGO settings out of addon builds (Vladimir Morozov) #67638\n[130fcef226] - build : re-run configure to regenerate out/Makefile (Christian Aurich Zanettini Martins) #67534\n[6381c2fc68] - build : trigger devcontainer build from daily (Ethan Arrowood) #67153\n[9eea805220] - build : fix AIX shared library exports generation (Stewart X Addison) #67359\n[cedca7d95a] - build : fix GCC warnings when building V8 with gnu++20 (Joyee Cheung) #67279\n[9b89681ba9] - build,win : update WinGet configurations to Python 3.15 (Mike McCready) #67431\n[951875ec87] - child_process : copy split permission flag values (RafaelGSS) #66725\n[9858cf2d8c] - crypto : deduplicate WebCrypto SPKI/PKCS#8 exporter lookup (James M Snell) #67495\n[aaaf7482c8] - crypto : share asymmetric WebCrypto key import logic (James M Snell) #67495\n[d3ef015333] - crypto : use const STACK_OF(SSL_CIPHER)* for SSL_get_ciphers (Lily Chen) #67443\n[d89041a063] - deps : V8: cherry-pick c00d450dc609 (pthier) #68338\n[01443a2608] - deps : update histogram to 0.12.1 (Node.js GitHub Bot) #66818\n[93f2d76bac] - deps : update ada to 4.1.1 (Node.js GitHub Bot) #67624\n[166a311a3c] - deps : update googletest to e882c36410197464e3429546e6a7d5e217bde51e (Node.js GitHub Bot) #67477\n[89816ab22f] - deps : update inspector_protocol to c0045057ce801744c5e88596a2f1bab1802e (Node.js GitHub Bot) #66653\n[a3852fbbaa] - dgram : fix abort on negative zero buffer size (JuHyeong424) #67662\n[6f59f9efbe] - doc : run license-builder (github-actions[bot]) #67718\n[75b61537ea] - doc : fix http response.writeProcessing() description (Yuya Inoue) #67705\n[fc9c728c8d] - doc : document stream/iter iterator results and from() identity (James M Snell) #66504\n[fc3aba859d] - doc : add verification steps of V8 major upgrades (Chengzhong Wu) #67559\n[9c06330896] - doc : fix SEA implementation link in maintaining guide (Faris Basha TM) #67555\n[5153957019] - doc : clarify cumulative output limits for zlib streams (sophia) #67373\n[481109682c] - doc : fix http response.writeInformation() signature (Yuya Inoue) #67492\n[d77a0b46be] - doc : swap util.TextDecoder and util.TextEncoder with globals (LiviaMedeiros) #67461\n[324dd37f9c] - doc : use global TextDecoder and TextEncoder  instead of util (LiviaMedeiros) #67461\n[4a7fc21551] - doc,test : clarify http1 insecure validation (Ethan Arrowood) #67560\n[b6cafd5880] - esm : avoid dictionary-mode objects in import() (Matteo Collina) #67554\n[1e9652afaf] - fs : restore stack traces of fs/promises stat permission errors (Ved Chaudhari) #67525"
+            },
+            {
+              "type": "url_citation",
+              "title": "Node.js — Node.js Releases",
+              "url": "https://nodejs.org/en/about/previous-releases?ref=itsfoss.com",
+              "logo_url": "https://p26-volcsearch-sign.byteimg.com/isp-i18n-media/image/d65ece80bbf5e3cdc959824ba736b293~tplv-obj.jpeg?lk3s=7acb411c&scene=volc_search&x-expires=1861166468&x-signature=0U4haB3i69PKeWZ1i3jbzSLsndI%3D",
+              "site_name": "Node.js",
+              "publish_time": "2026年12月17日 00:00:00(CST) 星期四",
+              "summary": "Node.js Releases\nCommercial support for versions past the Maintenance LTS phase is available through our OpenJS Ecosystem Sustainability Program partners\nMajor Node.js versions enter Current release status for six months, which gives library authors time to add support for them. Historically (up to Node.js 26), odd-numbered releases (9, 11, etc.) become unsupported after six months, and even-numbered releases (10, 12, etc.) move to Active LTS  status and are ready for general use. Starting with Node.js 27, the release cycle will be annual and every major version will move to LTS status after its six-month Current phase (and six additional months of Alpha phase). LTS release status is \"long-term support\", which typically guarantees that critical bugs will be fixed for a total of 30 months. Production applications should only use Active LTS or Maintenance LTS releases.\nRelease Schedule\nFull details regarding the Node.js release schedule are available on GitHub.\nLooking for the latest release of a version branch?\nNode.js Codename First released Last updated Status\nv 27 - Oct 29, 2026 Dec 17, 2026 Alpha Details\nv 26 Lithium May 05, 2026 Dec 17, 2026 LTS Details\nv 25 - Oct 15, 2025 Mar 31, 2026 EOL Details\nv 24 Krypton May 06, 2025 Dec 07, 2026 LTS Details\nv 23 - Oct 16, 2024 May 14, 2025 EOL Details\nv 22 Jod Apr 24, 2024 Dec 07, 2026 LTS Details\nv 21 - Oct 17, 2023 Apr 10, 2024 EOL Details\nv 20 Iron Apr 17, 2023 Mar 24, 2026 EOL Details\nv 19 - Oct 17, 2022 Apr 10, 2023 EOL Details\nv 18 Hydrogen Apr 18, 2022 Mar 27, 2025 EOL Details\nv 17 - Oct 19, 2021 Jun 01, 2022 EOL Details\nv 16 Gallium Apr 20, 2021 Aug 08, 2023 EOL Details\nv 15 - Oct 20, 2020 Apr 06, 2021 EOL Details\nv 14 Fermium Apr 21, 2020 Feb 16, 2023 EOL Details\nv 13 - Oct 22, 2019 Apr 29, 2020 EOL Details\nv 12 Erbium Apr 23, 2019 Apr 05, 2022 EOL Details\nv 11 - Oct 23, 2018 Apr 30, 2019 EOL Details\nv 10 Dubnium Apr 24, 2018 Apr 06, 2021 EOL Details\nv 9 - Oct 31, 2017 Jun 12, 2018 EOL Details\nv 8 Carbon May 30, 2017 Dec 17, 2019 EOL Details\nv 7 - Oct 25, 2016 Jul 11, 2017 EOL Details\nv 6 Boron Apr 26, 2016 Apr 03, 2019 EOL Details\nv 5 - Oct 29, 2015"
+            },
+            {
+              "type": "url_citation",
+              "title": "Node.js — Node.js 26.15.0 (LTS)",
+              "url": "https://nodejs.org/uk/blog/release/v26.15.0/",
+              "logo_url": "https://p26-volcsearch-sign.byteimg.com/isp-i18n-media/image/d65ece80bbf5e3cdc959824ba736b293~tplv-obj.jpeg?lk3s=7acb411c&scene=volc_search&x-expires=1861170913&x-signature=r%2FMEIHt2vEHUoSByiciMPJaag5s%3D",
+              "site_name": "Node.js",
+              "publish_time": "2026年12月09日 00:00:00(CST) 星期三",
+              "summary": "Node.js 26.15.0 (LTS)\nAntoine du Hamel\nNode.js 26.15.0 (LTS)\n2026-12-09, Version 26.15.0 'Lithium' (LTS), @aduh95\nThis is a security release.\nNotable Changes\n(CVE-2026-143941) http2: keep FileHandle alive during in-flight reads (Paolo Insogna) – High\n(CVE-2026-143942) tls: reset authorized when renegotiating (Tim Perry) – High\n(CVE-2026-143943) tls: handle bracketed IPv6 server identities (Paolo Insogna) – High\n(CVE-2026-143948) crypto: avoid prompts when parsing public PEM (Filip Skokan) – High\n(CVE-2026-143884) http2: detect termination after GOAWAY is sent (Antoine du Hamel) – Medium\n(CVE-2026-143936) http2: retain inbound DATA memory until consumed (Paolo Insogna) – Medium\n(CVE-2026-143937) tls: disable resumption for PSK servers with no session id context (Paolo Insogna) – Medium\n(CVE-2026-143938) tls: treat an explicit empty ca list as own trust store (Paolo Insogna) \n Medium\n(CVE-2026-143940) tls: apply crl of a certificate-less context (Paolo Insogna) – Medium\n(CVE-2026-143946) fs: harden the one-round-trip read and write jobs (Mohamed Sayed) – Medium\n(CVE-2026-143947) tls: harden external sessions with SNI binding (Matteo Collina) – Medium\n(CVE-2026-143949) net: preserve blockList when transferring server to worker (Paolo Insogna) – Medium\n(CVE-2026-144275) http: redact credentials in unparsable proxy URLs (Paolo Insogna) – Medium\n(CVE-2026-144276) https: prevent per-request identity check reuse (Paolo Insogna) – Medium\n(CVE-2026-144277) tls: only resume authorized client sessions under verification (Paolo Insogna) – Medium\n(CVE-2026-144283) tls,http,http2: stop dispatching on destroyed sockets (Paolo Insogna) – Medium\n(CVE-2026-123873) permission: check heap snapshot destination (RafaelGSS) – Low\nsrc: make permissions multi-thread\ned (avivkeller)\nhttp: re-check pending data before flushing on reused sockets (Paolo Insogna)\nhttp2: send deferred RST_STREAM on stream destroy (Yuya Inoue)\ndeps: update undici to 8.14.1 (Node.js GitHub Bot)\ndeps: update llhttp to 9.5.0 (Node.js GitHub Bot)\ndeps: update libffi to 3.8.2 (Node.js GitHub Bot)\ndeps: update simdjson to 5.3.0 (Node.js GitHub Bot)\ndeps: update nbytes to 0.1.5 (Node.js GitHub Bot)\ndeps: update zstd to 1.6.0 (Node.js GitHub Bot)\ndeps: update openssl to 3.5.10 (Node.js GitHub Bot)\nCommits\n[ecbe124a4f] - (CVE-2026-143948) crypto : avoid prompts when parsing public PEM (Filip Skokan) nodejs-private/node-private#1075\n[108ecb82fd] - deps : update undici to 8.14.1 (Node.js GitHub Bot) #68014\n[e8b97e8d6e] - deps : update llhttp to 9.5.0 (Node.js GitHub Bot) #68035\n[c9acd7031f] - deps : update libffi to 3.8.2 (Node.js GitHub Bot) #67859\n[de8203c285] - deps : update zlib to\n 1.4-02826db (Node.js GitHub Bot) #67858\n[1e140a4032] - deps : update simdjson to 5.3.0 (Node.js GitHub Bot) #67860\n[9b9765afd0] - deps : update undici to 8.14.0 (Node.js GitHub Bot) #67862\n[ed16a6e0e7] - deps : update nbytes to 0.1.5 (Node.js GitHub Bot) #67688\n[6e213a6827] - deps : update zlib to 1.4-401d185 (Node.js GitHub Bot) #67689\n[29bf2e9f4e] - deps : update simdjson to 5.2.0 (Node.js GitHub Bot) #67690\n[8da9a84183] - deps : update undici to 8.13.1 (Node.js GitHub Bot) #67692\n[27c687efeb] - deps : update zlib to 1.4-ec453dc (Node.js GitHub Bot) #67475\n[55c13bd845] - deps : update libffi to 3.8.1 (Node.js GitHub Bot) #67476\n[e1a78e8654] - deps : update zstd to 1.6.0 (Node.js GitHub Bot) #67775\n[811decabb5] - deps : update archs files for openssl-3.5.10 (Node.js GitHub Bot) #67939\n[2cb0803476] - deps : upgrade openssl sources to openssl-3.5.10 (Node.js GitHub Bot) #67939\n[e37945795c]"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "id": "msg_03AaKnDBQ-rBXnLwAAAAB_OWIVAQL4AfbP65jPwgCMayvxbjEWpck"
+    }
+  ],
+  "incomplete_details": null
+}

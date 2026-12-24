@@ -1,0 +1,78 @@
+query: What is an AI API gateway and what are its typical capabilities?
+status: completed · web_search_items: 1
+--- answer ---
+## What an AI API Gateway is
+
+An **AI API gateway** (also called an **LLM gateway**, **AI gateway**, or **model gateway**) is a proxy layer that sits between your applications/agents and one or more model providers. Instead of every app embedding provider SDKs, keys, retry logic, and billing logic, all model traffic goes through one endpoint that speaks a normalized protocol (usually OpenAI- or Anthropic-compatible) and applies centralized policy, routing, and telemetry.
+
+Volcengine's docs put it succinctly: it provides "a unified entry point and a standardized API layer that allows clients to use the same client to access multiple model vendors," hiding vendor call differences, routing traffic by ratio/scenario, and adding security auth and observability.
+
+Note the distinction from a classic API gateway (Kong, Envoy, APIG): those handle HTTP north-south traffic, authN/Z, and rate limits. An AI gateway adds **AI-specific semantics** — token accounting, model-aware routing, prompt/response inspection, streaming, tool-call and embedding/rerank traffic, and LLM observability.
+
+## Typical capabilities
+
+**1. Unified, protocol-normalized access**
+- One base URL / one SDK shape for OpenAI, Anthropic, Gemini, Bedrock, Vertex, self-hosted vLLM/Ollama, etc.
+- Protocol translation in both directions (e.g., OpenAI-format request → Anthropic backend), plus embedding and rerank categories
+- Often vendor-specific extras (tool calling, vision, cached-token pricing fields) mapped to a common schema
+
+**2. Routing and traffic management**
+- Weighted routing / load balancing across deployments and keys (round-robin, weighted random)
+- Canary and percentage-based rollout to new models
+- Model selection by metadata: task type, cost tier, tenant, region
+- Load-aware balancing across replicas of self-hosted inference
+
+**3. Reliability**
+- **Fallbacks / failover** across models, providers, and hosts, triggered by rate limits, 5xx errors, timeouts, or policy blocks
+- Retries with backoff, circuit breaking, timeouts, hedged requests
+- Multi-key rotation per provider to widen effective quota
+
+**4. Cost governance**
+- Token accounting split across input / output / **cached** tokens with per-model price rules
+- Budgets and spend caps at global, org, workspace, team, and per-API-key levels, with alerts and periodic reset
+- Real-time spend monitoring and spike detection; attribution back to a team or app
+
+**5. Rate limiting and quotas**
+- RPM, TPM, TPD limits, and concurrent-request caps
+- Scoped to user group, user, workspace, or key
+
+**6. Security and data protection**
+- Centralized key custody (keys encrypted, never in app code), BYO key vs. gateway credits
+- PII and secret detection/redaction in **requests**, with optional re-hydration of original values in the response so functionality isn't broken
+- Prompt-injection and jailbreak filtering, content moderation
+- IP allowlists / CIDR per group, guardrails, output safety checks
+- Policy enforcement per tenant; audit logging
+
+**7. Observability and evaluation**
+- Traces, latency percentiles, success rates, token consumption, and cost per call in real time
+- OpenTelemetry / OTEL-standard export, integrations with Langfuse, LangSmith, and similar
+- Drill-down by user, group, or app; recorded policy violations as traces
+- Quality evaluation hooks (LLM-as-judge), cache hit rates
+
+**8. Performance features**
+- Response caching — exact and **semantic** caching — plus provider-native prompt caching
+- Streaming (SSE) passthrough without buffering artifacts
+- Connection pooling and request coalescing
+
+**9. Governance for agents specifically**
+- Treat an entire agent run (planner → tools → sub-agents) as one routable, budgeted, observable unit
+- Extending governance to coding agents and IDE workflows, not just server-side SDK calls
+
+## Why teams adopt one
+
+As the Alibaba Cloud write-up frames the problem: once enterprises call models at scale, direct calls produce **cost overruns** (no shared budget/rate-limit view), **lack of governance** (keys scattered across teams), **security/compliance risk** (decentralized keys, prompt injection, sensitive data leakage, unauditable requests), and **insufficient observability** (can't see success rate, latency, or token spend in agent flows). The gateway converts all four into a single control plane.
+
+## Deployment options
+
+- **Managed SaaS** (LangSmith LLM Gateway, Cloudflare AI Gateway, Portkey, OpenRouter-style proxies) — fastest, hosted in regional POPs
+- **Cloud-native** (Volcengine API Gateway AI mode, Alibaba Cloud AI Gateway, Azure API Management AI features) — bundled with VPC, IAM, and cloud networking
+- **Self-hosted / BYOC** (LiteLLM, Kong AI Gateway, Envoy AI Gateway, Higress) — needed when data can't leave your network
+
+**Design caution:** the gateway is a single point of both control *and* failure, and it becomes a data processor on your prompts. Evaluate latency overhead, streaming fidelity, regional residency, and whether the vendor's redaction/logging meets your compliance posture before centralizing on one gateway.
+--- queries in web_search_call items ---
+  AI API gateway 是什么 功能;AI gateway LLM gateway capabilities rate limiting caching fallback;AI Gateway features LLM observability cost tracking semantic caching
+--- sources (3) ---
+  [1] What is an API gateway · https://www.volcengine.com/docs/6569/82992?lang=en · 2025年08月12日 17:51:17(CST) 星期二
+  [2] LLM Gateway for AI Agent & Model Governance | LangSmith · https://www.langchain.com/langsmith/llm-gateway · 2026年12月24日 12:56:18(CST) 星期四
+  [3] AI Gateway Overview-ApsaraDB for ClickHouse-Alibaba Cloud · https://help.aliyun.com/en/clickhouse/user-guide/aigateway/ · 2026年09月22日 10:22:33(CST) 星期二
+usage: 5622 tokens · tool_usage: {"web_search":3}
