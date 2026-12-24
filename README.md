@@ -12,6 +12,27 @@ Small, tested recipes for building with **TokenLat** APIs — copy, run, verify.
 
 ---
 
+## New to TokenLat? Start here
+
+**What is TokenLat?** TokenLat is a cloud platform for calling AI models through one API. You sign in, create an API key (a secret string, like a password for your program), and send requests to its endpoint. **LatCraft** is TokenLat's agent workshop — you do not need it for this first recipe.
+
+**What is this repo, exactly?** It is a small GitHub repository of plain **Node.js** code examples ("recipes"). It is **not** a LatCraft skill or plugin, not an app, and not an official SDK. A recipe is a Markdown guide + one runnable `.mjs` JavaScript file. There is no build step and no `npm install`.
+
+**Zero to first answer (about 3 minutes):**
+
+1. Create a TokenLat API key in the TokenLat console.
+2. Install Node.js 18+ (open a terminal and check `node --version`).
+3. Download this repo (green **Code** button → Download ZIP, or `git clone`), then open a terminal in that folder.
+4. Give the script your key as an environment variable (never put it in the file):
+   - macOS / Linux / Git Bash: `export TOKENLAT_API_KEY="sk-..."`
+   - Windows PowerShell: `$env:TOKENLAT_API_KEY = "sk-..."`
+5. Run: `node examples/web-search.mjs "What is an AI API gateway and what are its typical capabilities?" --max 2000`
+6. You should see an answer, then a list of sources — or a message that the model chose not to search (see "the gotchas" below).
+
+No key yet? You can still read the script and the real captured runs in [`runs/2026-12-24-web-search`](runs/2026-12-24-web-search/tokenlat-recipes_v4_P4_run_record_20261224.md).
+
+---
+
 ## What this repo is for
 
 If you are installing your first TokenLat key — or you already call the API and keep hitting a small, strange error — these recipes are for you.
