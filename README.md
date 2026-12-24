@@ -4,6 +4,8 @@ Small, tested recipes for building with **TokenLat** APIs — copy, run, verify.
 
 > **Community project.** This is a personal collection by Li Sisi, TokenLat architecture team — not an official TokenLat repository. The official docs live at [docs.tokenlat.com](https://docs.tokenlat.com/).
 
+![tokenlat-recipes — TokenLat Responses API built-in web_search terminal demo](assets/hero.png)
+
 [TokenLat](https://tokenlat.com/zh) · [LatCraft](https://latcraft.tokenlat.com/) · [docs](https://docs.tokenlat.com/)
 
 **In one line:** small, tested TokenLat API recipes you can copy and run; each one says what it does and where it stops.
@@ -68,6 +70,10 @@ The minimal request body (the whole recipe is built around this):
 | total tokens | 12,286 (`input 10,679` / `output 1,607`) |
 
 > Search counts are not fixed: in a separate clean run with `--max 2000`, the response had **1** `web_search_call` item and `tool_usage.web_search = 2`; with `--max 1200` some answers came back `incomplete` (`max_output_tokens`) yet still had text + sources. Treat the table as one observation, not a quota.
+
+![Animated terminal demo of the web_search recipe](assets/demo.gif)
+
+> *Illustrative terminal rendering* generated from the published v4 run record (`8e661c5`; see [runs/2026-12-24-web-search](runs/2026-12-24-web-search/tokenlat-recipes_v4_P4_run_record_20261224.md)) — **not a screen recording**. Search counts and usage vary per run; the record includes all three runs.
 
 A short excerpt of the answer (the rest is in the response JSON):
 
