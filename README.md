@@ -117,6 +117,28 @@ Some of the cited sources from that run: [Apache APISIX AI Gateway](https://apis
 - It does not promise a fixed price or context window: usage depends on the model and query. Check the TokenLat console for your account.
 - TokenLat and LatCraft are products of their owners; this repo is a community practice log.
 
+## Recipe 02 — Chat completions with function calls (tools)
+
+**What it does:** shows the full two-round loop for a local function tool. Round 1 asks the chat model a question and offers one tool, `get_recipe`. When the model responds with `finish_reason: "tool_calls"`, the script executes the **local** lookup itself, appends the assistant tool-call message + a `tool` result message, and makes round 2. The model never runs code on your machine.
+
+```bash
+node examples/function-call.mjs "Use the get_recipe tool to look up recipe id web-search, then tell me which file to run and the command."
+```
+
+No key? See the real captured two-round run in [`runs/2026-12-28-function-call/function_call_stdout.txt`](runs/2026-12-28-function-call/function_call_stdout.txt) and the no-key JSON transcript in [`runs/2026-12-28-function-call/function_call_raw_transcript.json`](runs/2026-12-28-function-call/function_call_raw_transcript.json).
+
+### What the real run showed
+
+- Round 1 returned `finish_reason: "tool_calls"` with `get_recipe({"id":"web-search"})`; the script dispatched the local tool; round 2 answered with `examples/web-search.mjs` and its run command.
+- The returned `model` field was `deepseek-v4-1-flash-economy-261214` for our default request; treat model ids as account/route-dependent. `--model` or `TOKENLAT_MODEL` overrides the request; a 403 usually means that key/account lacks access.
+- `max_tokens` (default 600) applies **per round**; keep enough room for tool-call arguments and final text. The script stops after 4 rounds to avoid an unbounded tool loop.
+
+### Boundaries — what this recipe does *not* claim
+
+- TokenLat returns a **request** to call a tool; the client must validate the tool name/arguments, enforce permissions, and decide whether to execute. Our `get_recipe` is a deterministic local map with no network or secrets.
+- We do not claim every model supports tools, nor that it always chooses the tool. Check `finish_reason`, validate arguments, and handle unknown ids (`{"ok":false,...}`).
+- No official SDK; community practice only. Do not put a real API key in source, logs or transcripts.
+
 ## Common errors (quick checks)
 
 These are generic API checks, not an official troubleshooting guide.
@@ -133,7 +155,7 @@ These are generic API checks, not an official troubleshooting guide.
 
 ## Roadmap
 
-- Recipe 02 — chat completions with **function calls** (tools).
+- ~~Recipe 02 — chat completions with function calls (tools).~~ ✅ shipped 2026-12-28 (see Recipe 02 above).
 - Recipe 03 — running a **LatCraft workflow** with a LatCraft PAT.
 - Recipe 04 — a short **401/402/502 field guide** from real failures.
 
