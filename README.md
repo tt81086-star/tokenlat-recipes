@@ -10,6 +10,11 @@ Small, tested recipes for building with **TokenLat** APIs — copy, run, verify.
 
 **In one line:** small, tested TokenLat API recipes you can copy and run; each one says what it does and where it stops.
 
+**Start here:** [Recipe 01 — built-in `web_search`](#recipe-01--built-in-web_search-on-the-responses-api) · [Recipe 02 — function calls with a local tool](#recipe-02--chat-completions-with-function-calls-tools)  
+**New this week:** Recipe 02 shipped 2026-12-28 — [v4.1.0 release notes](https://github.com/tt81086-star/tokenlat-recipes/releases/tag/v4.1.0).
+
+If a recipe saves you a detour, a ☆ helps another developer find it.
+
 ---
 
 ## New to TokenLat? Start here
@@ -160,6 +165,12 @@ These are generic API checks, not an official troubleshooting guide.
 - Recipe 04 — a short **401/402/502 field guide** from real failures.
 
 Follow along on the other side: [InfoQ](https://www.infoq.cn/profile/970A8E4AC21912/) · [Juejin](https://juejin.cn/user/155446557293188) · [dev.to](https://dev.to/tokenlat).
+
+## More from this practice
+
+- [latcraft-skill-cards](https://github.com/tt81086-star/latcraft-skill-cards) — six engineering-habit cards as a LatCraft knowledge base + agent; MIT, inspired by mattpocock/skills.
+- [latcraft-skill-router](https://github.com/tt81086-star/latcraft-skill-router) — open agentic-web demo: browser-run Neuro SAN network + grounded read-only site action (Stage One check PASS, with caveats).
+- [Li Sisi on GitHub](https://github.com/tt81086-star) — profile and other live notes.
 
 ## License
 
